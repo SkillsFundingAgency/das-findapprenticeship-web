@@ -24,12 +24,12 @@
         <form class="form" method="post">
             <div class="govuk-form-group" das-highlight-error-for="DoYouWantToAddAnyVolunteeringOrWorkExperience"
                  error-class="govuk-form-group--error">
-                <fieldset class="govuk-fieldset">
+                <fieldset class="govuk-fieldset" aria-describedby="DoYouWantToAddAnyVolunteeringOrWorkExperience-error">
                     <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
                         Do you want to add any volunteering or work experience?
                     </legend>
                     <span das-validation-for="DoYouWantToAddAnyVolunteeringOrWorkExperience"
-                          class="govuk-error-message"></span>
+                          id="DoYouWantToAddAnyVolunteeringOrWorkExperience-error" class="govuk-error-message"></span>
                     <div class="govuk-radios" data-module="govuk-radios" id="AddVolunteeringOrWorkExperience">
                         <div class="govuk-radios__item">
                             <input class="govuk-radios__input" type="radio"
