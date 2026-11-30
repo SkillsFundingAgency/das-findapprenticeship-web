@@ -53,9 +53,9 @@
                     <label class="govuk-label govuk-label--m" for="SkillsAndStrengths">
                         Your skills and strengths
                     </label>
-                    <span das-validation-for="SkillsAndStrengths" class="govuk-error-message"></span>
+                    <span das-validation-for="SkillsAndStrengths" id="SkillsAndStrengths-error" class="govuk-error-message"></span>
                     <textarea class="govuk-textarea govuk-js-character-count" asp-for="SkillsAndStrengths" rows="5"
-                        aria-describedby="SkillsAndStrengths-info"></textarea>
+                        aria-describedby="SkillsAndStrengths-info SkillsAndStrengths-error"></textarea>
                 </div>
                 <div id="SkillsAndStrengths-info" class="govuk-hint govuk-character-count__message">
                     You have 300 words remaining
@@ -64,11 +64,11 @@
 
             <div class="govuk-form-group" das-highlight-error-for="IsSectionComplete"
                 error-class="govuk-form-group--error">
-                <fieldset class="govuk-fieldset">
+                <fieldset class="govuk-fieldset" aria-describedby="IsSectionComplete-error">
                     <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
                         Have you completed this section?
                     </legend>
-                    <span das-validation-for="IsSectionComplete" class="govuk-error-message"></span>
+                        <span das-validation-for="IsSectionComplete" id="IsSectionComplete-error" class="govuk-error-message"></span>
                     <div class="govuk-radios" data-module="govuk-radios">
                         <div class="govuk-radios__item">
                             <input class="govuk-radios__input" asp-for="IsSectionComplete" type="radio" value="true"
