@@ -1,6 +1,7 @@
 ﻿using SFA.DAS.FAA.Domain.User;
 
-namespace CreateAccount.GetAddressesByPostcode;
+namespace SFA.DAS.FAA.Application.Queries.User.GetAddressesByPostcode;
+
 public class GetAddressesByPostcodeQueryResult
 {
     public string? Uprn { get; set; }

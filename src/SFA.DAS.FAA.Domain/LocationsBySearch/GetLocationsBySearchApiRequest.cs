@@ -1,11 +1,9 @@
-﻿using SFA.DAS.FAA.Domain.Interfaces;
+﻿using Microsoft.AspNetCore.WebUtilities;
+using SFA.DAS.FAA.Domain.Interfaces;
 
 namespace SFA.DAS.FAA.Domain.LocationsBySearch;
-public class GetLocationsBySearchApiRequest : IGetApiRequest
+
+public class GetLocationsBySearchApiRequest(string searchTerm) : IGetApiRequest
 {
-    private readonly string _searchTerm;
-
-    public GetLocationsBySearchApiRequest(string searchTerm) => _searchTerm = searchTerm;
-
-    public string GetUrl => $"locations/searchbylocation?searchTerm={_searchTerm}";
+    public string GetUrl => QueryHelpers.AddQueryString("locations/searchbylocation", "searchTerm", searchTerm);
 }

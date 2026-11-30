@@ -1,14 +1,9 @@
-﻿using SFA.DAS.FAA.Domain.Interfaces;
+﻿using Microsoft.AspNetCore.WebUtilities;
+using SFA.DAS.FAA.Domain.Interfaces;
 
 namespace SFA.DAS.FAA.Domain.User;
-public class GetCandidatePostcodeAddressApiRequest : IGetApiRequest
+
+public class GetCandidatePostcodeAddressApiRequest(string postcode) : IGetApiRequest
 {
-    private readonly string _postcode;
-
-    public GetCandidatePostcodeAddressApiRequest(string postcode)
-    {
-        _postcode = postcode;
-    }
-
-    public string GetUrl => $"users/create-account/postcode-address?postcode={_postcode}";
+    public string GetUrl => QueryHelpers.AddQueryString("users/create-account/postcode-address", "postcode", postcode);
 }
