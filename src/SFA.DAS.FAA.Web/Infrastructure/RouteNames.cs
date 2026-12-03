@@ -37,7 +37,6 @@ public static class RouteNames
     public const string FinishAccountSetup = "finish-account-setup";
     public const string GetHelp = "get-help";
     public const string Cookies = "cookies";
-    public const string AccessibilityStatement = "accessibility-statement";
     public const string TermsAndConditions = "terms-and-conditions";
     public const string ConfirmAccountDelete = "confirm-account-deletion";
     public const string AccountDelete = "account-delete";
