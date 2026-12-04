@@ -55,15 +55,7 @@ public class HomeControllerTest
         actualModel.ConsentFunctionalCookie.Should().Be(cookieValue);
 
     }
-
-    [Test, MoqAutoData]
-    public void Then_AccessibilityStatement_View_Is_Returned([Greedy] HomeController controller)
-    {
-        var result = controller.AccessibilityStatement() as ViewResult;
-
-        result.Should().NotBeNull();
-    }
-
+    
     [Test, MoqAutoData]
     public void Then_Terms_AndConditions_View_Is_Returned([Greedy] HomeController controller)
     {
