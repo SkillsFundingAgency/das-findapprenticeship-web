@@ -55,14 +55,6 @@ if (locationInputs.length > 0) {
       },
     });
   }
-
-  const autocompleteInputs = document.querySelectorAll(".autocomplete__input");
-  if (autocompleteInputs.length > 0) {
-    for (let i = 0; i < autocompleteInputs.length; i++) {
-      const autocompleteInput = autocompleteInputs[i];
-      autocompleteInput.setAttribute("autocomplete", "new-password");
-    }
-  }
 }
 
 const sortSelect = document.getElementById("sort-results");

@@ -1,6 +1,6 @@
-﻿using CreateAccount.GetAddressesByPostcode;
-using MediatR;
+﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using SFA.DAS.FAA.Application.Queries.User.GetAddressesByPostcode;
 using SFA.DAS.FAA.Web.Controllers;
 using SFA.DAS.FAA.Web.Infrastructure;
 using SFA.DAS.FAA.Web.Models.User;

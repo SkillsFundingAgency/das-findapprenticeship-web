@@ -1,4 +1,4 @@
-﻿using CreateAccount.GetAddressesByPostcode;
+﻿using SFA.DAS.FAA.Application.Queries.User.GetAddressesByPostcode;
 using SFA.DAS.FAA.Web.Models.User;
 
 namespace SFA.DAS.FAA.Web.UnitTests.Models;
