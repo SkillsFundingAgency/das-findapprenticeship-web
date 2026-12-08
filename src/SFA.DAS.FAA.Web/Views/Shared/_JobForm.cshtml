@@ -5,16 +5,18 @@
     <label class="govuk-label govuk-label--m" for="JobTitle">
         Job title
     </label>
-    <span das-validation-for="JobTitle" class="govuk-error-message"></span>
-    <input class="govuk-input" asp-for="JobTitle" type="text" autocomplete="off">
+    <span das-validation-for="JobTitle" id="JobTitle-error" class="govuk-error-message"></span>
+    <input class="govuk-input" asp-for="JobTitle" type="text" autocomplete="off"
+        aria-describedby="JobTitle-error">
 </div>
 <div class="govuk-form-group govuk-!-margin-bottom-7" das-highlight-error-for="EmployerName"
     error-class="govuk-form-group--error">
     <label class="govuk-label govuk-label--m" for="EmployerName">
         Company
     </label>
-    <span das-validation-for="EmployerName" class="govuk-error-message"></span>
-    <input class="govuk-input" asp-for="EmployerName" type="text" autocomplete="off">
+    <span das-validation-for="EmployerName" id="EmployerName-error" class="govuk-error-message"></span>
+    <input class="govuk-input" asp-for="EmployerName" type="text" autocomplete="off"
+        aria-describedby="EmployerName-error">
 </div>
 <div class="govuk-character-count" data-module="govuk-character-count" data-maxwords="100">
     <div class="govuk-form-group govuk-!-margin-bottom-7" das-highlight-error-for="JobDescription"
@@ -25,9 +27,9 @@
         <div class="govuk-hint">
             Describe what this job involved
         </div>
-        <span das-validation-for="JobDescription" class="govuk-error-message"></span>
+        <span das-validation-for="JobDescription" id="JobDescription-error" class="govuk-error-message"></span>
         <textarea class="govuk-textarea govuk-js-character-count" asp-for="JobDescription" rows="5"
-            aria-describedby="JobDescription-info"></textarea>
+            aria-describedby="JobDescription-info JobDescription-error"></textarea>
     </div>
     <div id="JobDescription-info" class="govuk-hint govuk-character-count__message">
         You can enter up to 100 words
@@ -38,11 +40,11 @@
     error-class="govuk-form-group--error" />
 
 <div class="govuk-form-group" das-highlight-error-for="IsCurrentRole" error-class="govuk-form-group--error">
-    <fieldset class="govuk-fieldset">
+    <fieldset class="govuk-fieldset" aria-describedby="IsCurrentRole-error">
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
             Is this your current job?
         </legend>
-        <span das-validation-for="IsCurrentRole" class="govuk-error-message"></span>
+    <span das-validation-for="IsCurrentRole" id="IsCurrentRole-error" class="govuk-error-message"></span>
         <div class="govuk-radios" data-module="govuk-radios">
             <div class="govuk-radios__item">
                 <input class="govuk-radios__input" asp-for="IsCurrentRole" type="radio" value="true">

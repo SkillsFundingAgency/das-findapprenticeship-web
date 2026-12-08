@@ -1,6 +1,7 @@
 ﻿using SFA.DAS.FAA.Domain.User;
 
-namespace CreateAccount.GetCandidatePostcodeAddress;
+namespace SFA.DAS.FAA.Application.Queries.User.GetCandidatePostcodeAddress;
+
 public class GetCandidatePostcodeAddressQueryResult
 {
     public bool PostcodeExists { get; set; }

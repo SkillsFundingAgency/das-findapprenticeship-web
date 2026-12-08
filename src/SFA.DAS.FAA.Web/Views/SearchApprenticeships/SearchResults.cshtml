@@ -206,6 +206,7 @@
                                 <p class="faa-loading__wrap govuk-visually-hidden" aria-hidden="true" id="map-link__loading">
                                     <span class="faa-loading"></span>Loading map
                                 </p>
+                                <p class="govuk-visually-hidden" role="status" id="map-link__status"></p>
                             </div>
                         }
                         else
@@ -231,10 +232,10 @@
                 </div>
             </div>
             <div class="das-search-results">
-                <ol class="das-search-results__list">
+                <ol class="das-search-results__list" role="list">
                 @if (Model.ShowCompetitiveSalaryBanner)
                 {
-                    <li class="das-search-results__list-item govuk-!-padding-top-6 govuk-!-margin-bottom-6">
+                    <li class="das-search-results__list-item govuk-!-padding-top-6 govuk-!-margin-bottom-6" role="listitem">
                         <div class="faa-search-result-banner">
                             <h3 class="govuk-heading-s das-search-results__heading">
                                 @Model.CompetitiveSalaryBannerHeaderText cannot be shown in this list
@@ -250,7 +251,7 @@
                 }
                 @foreach (var vacancyAdvert in Model.VacancyAdverts)
                 {
-                    <li class="das-search-results__list-item govuk-!-padding-top-6 @(Model.ShowCompetitiveSalaryBanner && vacancyAdvert.ShowInsertTextCssClass ? "faa-search-listing--highlight" : string.Empty)">
+                    <li class="das-search-results__list-item govuk-!-padding-top-6 @(Model.ShowCompetitiveSalaryBanner && vacancyAdvert.ShowInsertTextCssClass ? "faa-search-listing--highlight" : string.Empty)" role="listitem">
                         <div class="faa-search_results__content">
                             <div class="faa-search-result-header">
                                 <div>
@@ -271,11 +272,20 @@
                                         <application-status-badge status="@vacancyAdvert.ApplicationStatus"></application-status-badge>
                                     }
                                     <h2 class="govuk-heading-m das-search-results__heading govuk-!-margin-bottom-2">
-                                        <a asp-route="@RouteNames.Vacancies"
-                                           asp-route-vacancyReference="@vacancyAdvert.VacancyReference"
-                                           class="das-search-results__link das-breakable">
-                                            <span id="@vacancyAdvert.VacancyReference-vacancy-title">@vacancyAdvert.Title</span>
-                                        </a>
+                                        @if (vacancyAdvert.VacancySource is VacancyDataSource.Csj or VacancyDataSource.Nhs)
+                                        {
+                                            <a class="das-search-results__link das-breakable" href="@vacancyAdvert.ApplicationUrl" target="_blank">
+                                                <span id="@vacancyAdvert.VacancyReference-vacancy-title">@vacancyAdvert.Title</span>
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a asp-route="@RouteNames.Vacancies"
+                                               asp-route-vacancyReference="@vacancyAdvert.VacancyReference"
+                                               class="das-search-results__link das-breakable">
+                                                <span id="@vacancyAdvert.VacancyReference-vacancy-title">@vacancyAdvert.Title</span>
+                                            </a>
+                                        }
                                     </h2>
                                 </div>
                                 @if (User.Identity is { IsAuthenticated: true } && vacancyAdvert.VacancySource == VacancyDataSource.Raa)
@@ -319,9 +329,18 @@
                                 }
                             </div>
                             <p class="govuk-body govuk-!-margin-bottom-0">@vacancyAdvert.EmployerName</p>
-                            <p class="govuk-body das-!-color-dark-grey">
-                                @vacancyAdvert.VacancyLocation
-                            </p>
+                            
+                            
+                            @if (vacancyAdvert.VacancySource is VacancyDataSource.Csj or VacancyDataSource.Nhs)
+                            {
+                                <p class="govuk-body das-!-color-dark-grey govuk-!-margin-bottom-0">@vacancyAdvert.VacancyLocation</p>
+                                <p class="govuk-body">@vacancyAdvert.CourseTitle</p>
+                            }
+                            else
+                            {
+                                <p class="govuk-body das-!-color-dark-grey">@vacancyAdvert.VacancyLocation</p>    
+                            }
+
                             @if (Model.NationalSearch is false && vacancyAdvert.IsRecruitingNationally is false)
                             {
                                 <p class="govuk-body govuk-!-margin-bottom-1"><b>Distance</b> @vacancyAdvert.Distance miles</p>
@@ -330,14 +349,14 @@
                             {
                                 <p class="govuk-body govuk-!-margin-bottom-1"><b>Start date</b> @vacancyAdvert.StartDate</p>
                             }
-                            <p class="govuk-body govuk-!-margin-bottom-1"><b>Training course</b> @vacancyAdvert.CourseTitle</p>
+                            <p asp-show="vacancyAdvert.VacancySource is VacancyDataSource.Raa" class="govuk-body govuk-!-margin-bottom-1"><b>Training course</b> @vacancyAdvert.CourseTitle</p>
                             <p class="govuk-body"><b>Wage</b> @vacancyAdvert.WageText</p>
                             <p class="govuk-body govuk-!-margin-bottom-0 govuk-!-margin-top-1">
                                 @vacancyAdvert.ClosingDateDescription
                             </p>
                             <div class="faa-search-result-footer">
                                 <div>
-                                    <p class="govuk-body govuk-!-margin-bottom-0 govuk-!-font-size-16 das-!-color-dark-grey">
+                                    <p class="govuk-body govuk-!-margin-bottom-0 govuk-!-font-size-19 das-!-color-dark-grey">
                                         @vacancyAdvert.PostedDate
                                     </p>
                                     <div asp-show="@vacancyAdvert.ApprenticeshipType.IsFoundation()" class="govuk-!-margin-top-4">
@@ -359,7 +378,10 @@
         }
     </div>
 </div>
-<div id="map" class="faa-map__container"></div>
+<dialog id="map-dialog" class="faa-map__dialog" tabindex="-1" aria-labelledby="map-dialog__title">
+    <h2 id="map-dialog__title" class="govuk-visually-hidden">Map of apprenticeship search results</h2>
+    <div id="map" class="faa-map__container"></div>
+</dialog>
 
 
 @if (Model.Total != 0 && !Model.NoSearchResultsByUnknownLocation)
@@ -370,9 +392,10 @@
     <script>
         const mapLink = document.getElementById('map-link')
         const mapLinkLoading = document.getElementById('map-link__loading')
+        const mapLinkStatus = document.getElementById('map-link__status')
         const mapContainer = document.getElementById('map')
         if (mapLink && mapContainer) {
-            new FaaMap("@Model.MapId", mapLink, mapLinkLoading, mapContainer, @(Model.Distance == null ? 0 : Model.Distance)).init()
+            new FaaMap("@Model.MapId", mapLink, mapLinkLoading, mapContainer, @(Model.Distance == null ? 0 : Model.Distance), mapLinkStatus).init()
         }
     </script>
 }

@@ -19,12 +19,12 @@
                     <ul class="govuk-summary-card__actions">
                         <li class="govuk-summary-card__action">
                             <a class="govuk-link" href="@Url.RouteUrl(RouteNames.ApplyApprenticeship.DeleteVolunteeringOrWorkExperience, new {Model.ApplicationId, volunteeringWorkExperienceId = work.Id})">
-                                Delete<span class="govuk-visually-hidden"> jobs and work experience</span>
+                                Delete <span class="govuk-visually-hidden">@work.Employer, @work.JobDates</span>
                             </a>
                         </li>
                         <li class="govuk-summary-card__action">
                             <a class="govuk-link" href="@Url.RouteUrl(RouteNames.ApplyApprenticeship.EditVolunteeringAndWorkExperience, new {Model.ApplicationId, volunteeringWorkExperienceId = work.Id})">
-                                Change<span class="govuk-visually-hidden"> jobs and work experience</span>
+                                Change <span class="govuk-visually-hidden">@work.Employer, @work.JobDates</span>
                             </a>
                         </li>
                     </ul>
@@ -69,12 +69,12 @@
         <form class="form" method="post">
             <div class="govuk-form-group" das-highlight-error-for="IsSectionCompleted"
                  error-class="govuk-form-group--error">
-                <fieldset class="govuk-fieldset">
+                <fieldset class="govuk-fieldset" aria-describedby="IsSectionCompleted-error">
                     <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
                         Have you completed this section?
                     </legend>
                     <span das-validation-for="IsSectionCompleted"
-                          class="govuk-error-message"></span>
+                          id="IsSectionCompleted-error" class="govuk-error-message"></span>
                     <div class="govuk-radios" data-module="govuk-radios" id="AddVolunteeringOrWorkExperience">
                         <div class="govuk-radios__item">
                             <input class="govuk-radios__input" type="radio"

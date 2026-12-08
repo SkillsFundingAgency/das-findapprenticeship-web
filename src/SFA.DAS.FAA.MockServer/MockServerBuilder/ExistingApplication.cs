@@ -24,8 +24,6 @@ namespace SFA.DAS.FAA.MockServer.MockServerBuilder
                 .WithDisabilityConfidentFiles()
                 .WithQualificationsFiles()
                 .WithExpectedSkillsFiles();
-
-            return server;
         }
 
         private static WireMockServer WithApplicationFiles(this WireMockServer server)

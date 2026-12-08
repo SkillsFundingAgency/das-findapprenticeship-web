@@ -21,8 +21,7 @@
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
             <govuk-banner style="@BannerStyle.Important">
-                <govuk-banner-heading>Your future pay as an apprentice.</govuk-banner-heading>
-                <a class="govuk-link" href="https://www.apprenticeships.gov.uk/apprentices/apprentice-pay-and-future-salary">Find out what you could earn</a> after you complete your apprenticeship.
+                <govuk-banner-heading>Get an extra £3,000 if you are or have been in care. <a class="govuk-link" href="https://www.apprenticeships.gov.uk/apprentices/support-care-experienced-apprentices" target="_blank">Check if you can claim (opens in new tab).</a></govuk-banner-heading>
             </govuk-banner>
         </div>
     </div>
@@ -48,7 +47,7 @@
                 </div>
             }
             <h1 class="govuk-heading-xl govuk-!-margin-bottom-1 faa-page-heading">Search apprenticeships</h1>
-            <p class="govuk-hint">@Model.TotalText</p>
+            <p asp-hide="true" class="govuk-hint">@Model.TotalText</p>
         </div>
     </div>
     <div class="faa-home-panel">
@@ -60,11 +59,11 @@
                         <label class="govuk-label govuk-label--m" for="WhatSearchTerm">
                             What
                         </label>
-                        <span asp-validation-for="WhatSearchTerm" class="govuk-error-message"></span>
+                        <span asp-validation-for="WhatSearchTerm" id="WhatSearchTerm-error" class="govuk-error-message"></span>
                         <div id="what-hint" class="govuk-hint">
                             Enter a job or company
                         </div>
-                        <input asp-for="WhatSearchTerm" type="text" aria-describedby="what-hint" class="govuk-input"
+                        <input asp-for="WhatSearchTerm" type="text" aria-describedby="what-hint WhatSearchTerm-error" class="govuk-input"
                         id="WhatSearchTerm" autocomplete="off" />
                     </div>
                 </div>
@@ -73,12 +72,12 @@
                         <label class="govuk-label govuk-label--m" for="WhereSearchTerm">
                             Where
                         </label>
-                        <span asp-validation-for="WhereSearchTerm" class="govuk-error-message"></span>
+                        <span asp-validation-for="WhereSearchTerm" id="WhereSearchTerm-error" class="govuk-error-message"></span>
                         <div id="where-hint" class="govuk-hint">
                             Enter a city or postcode
                         </div>
                         <input asp-for="WhereSearchTerm" type="text" type="search" spellcheck="false"
-                        autocomplete="postal-code" aria-describedby="where-hint"
+                        autocomplete="postal-code" aria-describedby="where-hint WhereSearchTerm-error"
                         class="govuk-input faa-location-autocomplete" id="WhereSearchTerm" />
                     </div>
                 </div>
