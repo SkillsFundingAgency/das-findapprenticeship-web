@@ -1,0 +1,24 @@
+﻿namespace SFA.DAS.FAA.Web.Extensions;
+
+public static class UrlExtensions
+{
+    public static bool IsSafeReturnUrl(string? url) =>
+        !string.IsNullOrWhiteSpace(url) && url.IsLocalUrl();
+
+    private static bool IsLocalUrl(this string? url)
+    {
+        if (string.IsNullOrWhiteSpace(url)) return false;
+
+        // Must start with a single '/'
+        if (url[0] != '/') return false;
+
+        if (url.Length == 1) return true;
+
+        // Reject "//host" and "/\host" (browsers treat both as protocol-relative)
+        if (url[1] == '/' || url[1] == '\\') return false;
+
+        // Reject control characters (tabs/newlines can be stripped by browsers,
+        // turning "/\t/hackz.com" into "//hackz.com")
+        return url.All(c => !char.IsControl(c));
+    }
+}
