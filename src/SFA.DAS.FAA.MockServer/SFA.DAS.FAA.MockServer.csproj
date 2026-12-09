@@ -62,7 +62,8 @@
     <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.23.0" />
     <PackageReference Include="Microsoft.OpenApi" Version="2.13.1" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
-    <PackageReference Include="WireMock.Net.StandAlone" Version="2.35.0" />
+    <PackageReference Include="WireMock.Net.StandAlone" Version="2.13.1" />
+    
   </ItemGroup>
   <ItemGroup>
     <Content Include="Apply\ExistingApplication\WorkExperience\get-delete-workexperience.json">
