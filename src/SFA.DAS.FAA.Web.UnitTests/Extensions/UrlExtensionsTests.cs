@@ -22,7 +22,7 @@ internal class UrlExtensionsTests
     [MoqInlineAutoData("/apprenticeship/VAC123", true)]
     public void IsSafeReturnUrl_ReturnsExpectedResult(string url, bool expected)
     {
-        var result = UrlExtensions.IsSafeReturnUrl(url);
+        var result = url.IsSafeReturnUrl();
         result.Should().Be(expected);
     }
 }

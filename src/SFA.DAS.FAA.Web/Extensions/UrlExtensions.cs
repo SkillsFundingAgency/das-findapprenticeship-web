@@ -2,23 +2,28 @@
 
 public static class UrlExtensions
 {
-    public static bool IsSafeReturnUrl(string? url) =>
-        !string.IsNullOrWhiteSpace(url) && url.IsLocalUrl();
-
-    private static bool IsLocalUrl(this string? url)
+    extension(string? url)
     {
-        if (string.IsNullOrWhiteSpace(url)) return false;
+        public bool IsSafeReturnUrl() =>
+            !string.IsNullOrWhiteSpace(url) &&
+            !string.IsNullOrEmpty(url) &&
+            url.IsLocalUrl();
 
-        // Must start with a single '/'
-        if (url[0] != '/') return false;
+        private bool IsLocalUrl()
+        {
+            if (string.IsNullOrWhiteSpace(url)) return false;
 
-        if (url.Length == 1) return true;
+            // Must start with a single '/'
+            if (url[0] != '/') return false;
 
-        // Reject "//host" and "/\host" (browsers treat both as protocol-relative)
-        if (url[1] == '/' || url[1] == '\\') return false;
+            if (url.Length == 1) return true;
 
-        // Reject control characters (tabs/newlines can be stripped by browsers,
-        // turning "/\t/hackz.com" into "//hackz.com")
-        return url.All(c => !char.IsControl(c));
+            // Reject "//host" and "/\host" (browsers treat both as protocol-relative)
+            if (url[1] == '/' || url[1] == '\\') return false;
+
+            // Reject control characters (tabs/newlines can be stripped by browsers,
+            // turning "/\t/hackz.com" into "//hackz.com")
+            return url.All(c => !char.IsControl(c));
+        }
     }
 }

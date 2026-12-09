@@ -62,7 +62,7 @@ public class UserController(
             return RedirectToRoute(RouteNames.ServiceStartDefault);
         }
             
-        if (returnUrl != null && UrlExtensions.IsSafeReturnUrl(returnUrl))
+        if (returnUrl != null && returnUrl.IsSafeReturnUrl())
         {
             await cacheStorageService.Set($"{User.Claims.GovIdentifier()}-{CacheKeys.CreateAccountReturnUrl}", returnUrl);
         }
@@ -452,7 +452,7 @@ public class UserController(
 
         if (model.JourneyPath == UserJourneyPath.CreateAccount) await cacheStorageService.Set($"{User.Claims.GovIdentifier()}-{CacheKeys.AccountCreated}", true);
 
-        if (returnUrl != null && UrlExtensions.IsSafeReturnUrl(returnUrl))
+        if (returnUrl != null && returnUrl.IsSafeReturnUrl())
         {
             return Redirect(returnUrl);
         }
