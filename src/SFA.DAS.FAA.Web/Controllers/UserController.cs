@@ -7,7 +7,6 @@ using MediatR;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Options;
 using SFA.DAS.FAA.Application.Commands.CreateAccount.CandidatePreferences;
 using SFA.DAS.FAA.Application.Commands.CreateAccount.CheckAnswers;
 using SFA.DAS.FAA.Application.Commands.CreateAccount.ManuallyEnteredAddress;
@@ -46,13 +45,12 @@ public class UserController(
     IMediator mediator,
     ICacheStorageService cacheStorageService,
     IConfiguration configuration,
-    IOptions<Domain.Configuration.FindAnApprenticeship> faaConfiguration,
     IGovUkAuthenticationService govUkAuthenticationService)
     : Controller
 {
     [HttpGet]
     [Route("create-account", Name = RouteNames.CreateAccount)]
-    public async Task<IActionResult> CreateAccount([FromQuery] string returnUrl)
+    public async Task<IActionResult> CreateAccount([FromQuery] string? returnUrl)
     {
         var result = await mediator.Send(new GetInformQuery
         {
@@ -64,9 +62,9 @@ public class UserController(
             return RedirectToRoute(RouteNames.ServiceStartDefault);
         }
             
-        if (!string.IsNullOrWhiteSpace(returnUrl))
+        if (returnUrl != null && returnUrl.IsSafeReturnUrl())
         {
-            cacheStorageService.Set($"{User.Claims.GovIdentifier()}-{CacheKeys.CreateAccountReturnUrl}", returnUrl);
+            await cacheStorageService.Set($"{User.Claims.GovIdentifier()}-{CacheKeys.CreateAccountReturnUrl}", returnUrl);
         }
 
         return View();
@@ -454,7 +452,7 @@ public class UserController(
 
         if (model.JourneyPath == UserJourneyPath.CreateAccount) await cacheStorageService.Set($"{User.Claims.GovIdentifier()}-{CacheKeys.AccountCreated}", true);
 
-        if (returnUrl != null)
+        if (returnUrl != null && returnUrl.IsSafeReturnUrl())
         {
             return Redirect(returnUrl);
         }
